@@ -5,6 +5,9 @@
 // the MAKEFUN_OUTPUT_DIR environment variable, or /output when unset.
 // No input is read, no network is used, nothing is computed: the call
 // is fixed text, so both graded runs produce byte-identical output.
+// After writing, the output is read back and checked byte-for-byte
+// against the call; any mismatch fails loudly instead of silently
+// submitting a corrupted entry.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,4 +23,16 @@ if (call.length < 1 || call.length > 160 || call.trim().length === 0) {
 }
 
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), call, "utf8");
+const outPath = join(outputDir, "entry.txt");
+writeFileSync(outPath, call, "utf8");
+
+// Self-check: read the output back and require it to be byte-identical
+// to the call. A truncated or altered write must fail the run, not pass
+// silently into grading.
+const written = readFileSync(outPath);
+if (!written.equals(Buffer.from(call, "utf8"))) {
+  throw new Error(
+    `self-check failed: ${outPath} differs from entry.txt after write ` +
+      `(expected ${Buffer.byteLength(call, "utf8")} bytes, got ${written.length} bytes)`,
+  );
+}

@@ -1,5 +1,11 @@
 # Rapid BTC Call Sprint — Bitcoin closes below $42,000
 
+[![Competition](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+
+[![Rank](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Junior-Coding-ID/btc-call-42k/rank.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+
+[![Reward](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Junior-Coding-ID/btc-call-42k/reward.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+
 Entry for the make.fun bounty **Rapid BTC Call Sprint**
 (`u-anii-rapid-btc-call-sprint-5befcdb8`), one line calling where Bitcoin
 goes next after the drop below $46,000.
